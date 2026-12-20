@@ -33,8 +33,6 @@
             justify-content: space-between;
             position: relative;
             overflow-x: hidden;
-
-            /* Однотонный бежево-кремовый фон как на первой картинке */
             background-color: #d8cec2;
         }
 
@@ -151,7 +149,6 @@
             z-index: 2;
         }
 
-        /* Карточки с цельной красной фигурной рамкой (без растяжения и без перекрытия леденца) */
         .card {
             width: 100%;
             height: 100%;
@@ -172,7 +169,6 @@
             overflow: hidden;
         }
 
-        /* Контейнер для цельной рамки по периметру (не растягивается некорректно) */
         .frame-box {
             position: absolute;
             inset: 6px;
@@ -189,7 +185,6 @@
             display: block;
         }
 
-        /* Леденец расположен ниже верхней кромки рамки, чтобы рамка его не перекрывала */
         .card .candy {
             position: absolute;
             top: 38px;
@@ -256,12 +251,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
             text-align: center;
             position: relative;
             box-shadow: inset 0 0 80px rgba(140, 118, 98, 0.35);
             transform: scale(0.95);
             transition: transform 0.4s ease;
+            overflow-y: auto;
         }
 
         .modal-overlay.active .modal-content {
@@ -272,7 +268,7 @@
             font-family: 'Caveat', cursive;
             font-size: clamp(1.5rem, 3vw, 2.2rem);
             color: #6e3b35;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
         }
 
@@ -281,42 +277,63 @@
             font-size: clamp(2.2rem, 4.5vw, 3.2rem);
             font-weight: 400;
             color: #8c2222;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             text-shadow: 0 2px 5px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Блок с двумя картинками персонажей после заголовка */
+        .character-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0 20px;
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .character-gallery img {
+            width: calc(50% - 5px);
+            max-height: 280px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(90, 65, 55, 0.3);
+            border: 1px solid rgba(176, 28, 28, 0.25);
+            background: #e5dcd2;
         }
 
         .modal-text {
             font-family: sans-serif;
-            font-size: clamp(1rem, 1.6vw, 1.25rem);
-            line-height: 1.6;
+            font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+            line-height: 1.55;
             color: #4a2c2a;
-            margin-bottom: 34px;
-            max-width: 700px;
+            margin-bottom: 26px;
+            max-width: 640px;
         }
 
         .modal-buttons {
             display: flex;
             flex-direction: column;
-            gap: 26px;
+            gap: 22px;
             width: 100%;
             max-width: 460px;
             align-items: center;
         }
 
-        /* Кнопки БЕЗ красной рамки поверх текста (как на первом фото), только аккуратная кремовая подложка */
         .carved-btn {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 68px;
+            min-height: 64px;
             background-color: #e5dcd2;
             background-image: linear-gradient(135deg, #ede5dc 0%, #d5c8bc 100%);
             color: #7a1f1f;
             border: 1px solid rgba(176, 28, 28, 0.25);
             border-radius: 12px;
-            padding: 18px 32px;
+            padding: 16px 32px;
             font-size: clamp(1rem, 1.5vw, 1.15rem);
             font-weight: bold;
             cursor: pointer;
@@ -359,6 +376,9 @@
         @media (max-width: 600px) {
             .calendar-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .character-gallery img {
+                max-height: 200px;
             }
         }
     </style>
@@ -420,7 +440,14 @@
     <div class="modal-overlay" id="modal">
         <div class="modal-content">
             <div class="modal-day" id="modal-day">А вот и первый подарочек!</div>
-            <h2 class="modal-title" id="modal-title">Позпак</h2>
+            <h2 class="modal-title" id="modal-title">Персонажи</h2>
+
+            <!-- Две картинки персонажей рядом с минимальным промежутком -->
+            <div class="character-gallery" id="character-gallery">
+                <img src="char1.jpg" alt="Персонаж 1">
+                <img src="char2.jpg" alt="Персонаж 2">
+            </div>
+
             <p class="modal-text" id="modal-text">
                 Желаю, чтобы твоя игра никогда не уходила в вечную загрузку и радовала новыми историями!
             </p>
@@ -443,11 +470,12 @@
         const modalDay = document.getElementById('modal-day');
         const modalTitle = document.getElementById('modal-title');
         const modalText = document.getElementById('modal-text');
+        const characterGallery = document.getElementById('character-gallery');
 
-        const giftTypes = ["Позпак", "Постройка", "Позпак", "Пресет", "Шаблон"];
+        const giftTypes = ["Персонажи", "Постройка", "Персонажи", "Пресет", "Шаблон"];
 
         const dayData = {
-            1: { phrase: "А вот и первый подарочек!", title: giftTypes[0], wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!" },
+            1: { phrase: "А вот и первый подарочек!", title: "Персонажи", wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!", images: ["char1.jpg", "char2.jpg"] },
             2: { phrase: "Ого, ты открыл уже второй подарок!", title: giftTypes[1], wish: "Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!" },
             3: { phrase: "Ух ты, третий сюрприз уже у тебя!", title: giftTypes[2], wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!" },
             4: { phrase: "Четвёртый подарочек — просто сказка!", title: giftTypes[3], wish: "Желаю, чтобы твои симы никогда не застревали в дверях и не грустили по пустякам!" },
@@ -464,44 +492,28 @@
             15: { phrase: "Пятнадцатый сюрприз — финальный аккорд праздника!", title: giftTypes[4], wish: "Пусть твой Sims 4 всегда работает идеально, а каждый запуск — как маленький праздник!" }
         };
 
-        /* Цельная фигурная красная рамка по мотивам третьего фото (не растягивается, с угловыми завитками и центральными медальонами) */
         function getCarvedFrameSVG() {
             return `
             <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
                 <g fill="none" stroke="#b01c1c" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Внешняя и внутренняя прямые линии по периметру -->
                     <rect x="28" y="16" width="184" height="288" rx="4" stroke-width="1.8"/>
                     <rect x="32" y="20" width="176" height="280" rx="3" stroke-width="1" stroke-opacity="0.65"/>
-
-                    <!-- Левый верхний резной угол -->
                     <path d="M28,44 C16,44 16,28 8,24 C18,22 22,12 16,8 C26,10 36,14 44,22 C36,26 34,36 28,44 Z" fill="#b01c1c" fill-opacity="0.18" stroke-width="1.8"/>
                     <path d="M28,58 C18,56 18,44 26,40 M32,38 C40,32 48,34 50,40" stroke-width="1.6"/>
-
-                    <!-- Правый верхний резной угол -->
                     <path d="M212,44 C224,44 224,28 232,24 C222,22 218,12 224,8 C214,10 204,14 196,22 C204,26 206,36 212,44 Z" fill="#b01c1c" fill-opacity="0.18" stroke-width="1.8"/>
                     <path d="M212,58 C222,56 222,44 214,40 M208,38 C200,32 192,34 190,40" stroke-width="1.6"/>
-
-                    <!-- Левый нижний резной угол -->
                     <path d="M28,276 C16,276 16,292 8,296 C18,298 22,308 16,312 C26,310 36,306 44,298 C36,294 34,284 28,276 Z" fill="#b01c1c" fill-opacity="0.18" stroke-width="1.8"/>
                     <path d="M28,262 C18,264 18,276 26,280 M32,282 C40,288 48,286 50,280" stroke-width="1.6"/>
-
-                    <!-- Правый нижний резной угол -->
                     <path d="M212,276 C224,276 224,292 232,296 C222,298 218,308 224,312 C214,310 204,306 196,298 C204,294 206,284 212,276 Z" fill="#b01c1c" fill-opacity="0.18" stroke-width="1.8"/>
                     <path d="M212,262 C222,264 222,276 214,280 M208,282 C200,288 192,286 190,280" stroke-width="1.6"/>
-
-                    <!-- Верхний центральный резной медальон -->
                     <path d="M84,16 C94,8 104,6 120,4 C136,6 146,8 156,16" stroke-width="1.8"/>
                     <path d="M96,18 C106,12 112,12 120,12 C128,12 134,12 144,18" stroke-width="1.5"/>
                     <circle cx="120" cy="11" r="3.5" stroke-width="1.6"/>
                     <circle cx="120" cy="4" r="2" fill="#b01c1c"/>
-
-                    <!-- Нижний центральный резной медальон -->
                     <path d="M84,304 C94,312 104,314 120,316 C136,314 146,312 156,304" stroke-width="1.8"/>
                     <path d="M96,302 C106,308 112,308 120,308 C128,308 134,308 144,302" stroke-width="1.5"/>
                     <circle cx="120" cy="309" r="3.5" stroke-width="1.6"/>
                     <circle cx="120" cy="316" r="2" fill="#b01c1c"/>
-
-                    <!-- Боковые завитки-ушки (лево/право) -->
                     <path d="M20,140 C10,146 10,160 20,166 M20,182 C10,188 10,202 20,208" stroke-width="1.6"/>
                     <path d="M220,140 C230,146 230,160 220,166 M220,182 C230,188 230,202 220,208" stroke-width="1.6"/>
                 </g>
@@ -683,6 +695,18 @@
                 modalTitle.textContent = giftTypes[(day - 1) % giftTypes.length];
                 modalText.textContent = "Желаю, чтобы твоя игра работала идеально и радовала каждый день!";
             }
+
+            if (day === 1) {
+                characterGallery.style.display = "flex";
+                characterGallery.innerHTML = `
+                    <img src="char1.jpg" alt="Франциска Флорес">
+                    <img src="char2.jpg" alt="Иэн Хангсен">
+                `;
+            } else {
+                characterGallery.style.display = "none";
+                characterGallery.innerHTML = "";
+            }
+
             modal.classList.add('active');
         }
 
