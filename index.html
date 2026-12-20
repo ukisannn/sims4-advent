@@ -149,6 +149,7 @@
             z-index: 2;
         }
 
+        /* Карточка: рамка всегда строго по периметру и на ПК, и на телефоне */
         .card {
             width: 100%;
             height: 100%;
@@ -169,19 +170,24 @@
             overflow: hidden;
         }
 
-        /* Слой с фигурным красным узором (не растягивается криво) */
-        .frame-svg {
+        /* Рамка вписана в периметр с небольшим отступом, но узлы рисуются адаптивно */
+        .frame-box {
             position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            inset: 6px;
             pointer-events: none;
             z-index: 4;
         }
 
+        .frame-box svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Леденец: опущен ниже верхней линии/узора рамки, чтобы ничего не перекрывалось */
         .card .candy {
             position: absolute;
-            top: 28px;
+            top: 40px;
             width: clamp(24px, 2.5vw, 36px);
             height: clamp(24px, 2.5vw, 36px);
             pointer-events: none;
@@ -209,7 +215,7 @@
             text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
             user-select: none;
             z-index: 2;
-            margin-top: 10px;
+            margin-top: 16px;
         }
 
         .modal-overlay {
@@ -484,65 +490,85 @@
             15: { phrase: "Пятнадцатый сюрприз — финальный аккорд праздника!", title: giftTypes[4], wish: "Пусть твой Sims 4 всегда работает идеально, а каждый запуск — как маленький праздник!" }
         };
 
-        /* Красивый фигурный барочный узор (как на картинке пользователя), но в красной гамме */
-        function getOrnateRedFrameSVG() {
+        /* Адаптивный фигурный красный узор (как на референсе), но с правильными пропорциями на ПК и мобильных */
+        function buildAdaptiveOrnateSVG(w, h) {
+            const pad = 8;
+            const cw = Math.min(72, w * 0.36);
+            const ch = Math.min(92, h * 0.34);
+
+            const bigCorner = `
+                <g fill="#b01c1c" fill-opacity="0.20" stroke="#b01c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0,${ch} C14,${ch - 4} 22,${ch - 18} 15,${ch - 32} C28,${ch - 26} 40,${ch - 40} 32,${ch - 56} C44,${ch - 50} 54,${ch - 64} 44,${ch - 74} C58,${ch - 70} 64,${ch - 82} 52,${ch - 92} C40,${ch - 82} 32,${ch - 86} 26,${ch - 76} C18,${ch - 64} 12,${ch - 50} 0,${ch - 52} Z"/>
+                    <path d="M0,${ch - 24} C-8,${ch - 28} -8,${ch - 42} 0,${ch - 48} C8,${ch - 42} 8,${ch - 28} 0,${ch - 24} Z"/>
+                    <path d="M8,${ch - 10} C18,${ch - 14} 22,${ch - 26} 16,${ch - 34} C10,${ch - 42} 22,${ch - 54} 30,${ch - 50}"/>
+                    <path d="M24,${ch - 68} C32,${ch - 74} 40,${ch - 70} 38,${ch - 62} C36,${ch - 56} 26,${ch - 58} 22,${ch - 64}"/>
+                </g>
+                <circle cx="10" cy="${ch - 38}" r="2" fill="#b01c1c"/>
+                <circle cx="44" cy="${ch - 78}" r="1.8" fill="#b01c1c"/>
+            `;
+
+            const smallCorner = `
+                <g fill="#b01c1c" fill-opacity="0.16" stroke="#b01c1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M0,36 C12,34 22,24 18,12 C28,16 34,6 26,-2 C16,4 10,12 0,10 Z"/>
+                    <path d="M0,16 C-7,12 -7,2 0,-2 C7,2 7,12 0,16 Z"/>
+                </g>
+            `;
+
+            const topArch = `
+                <g fill="none" stroke="#b01c1c" stroke-width="1.6" stroke-linecap="round">
+                    <path d="M-28,0 C-18,-9 -8,-10 0,-13 C8,-10 18,-9 28,0"/>
+                    <path d="M-15,0 C-9,-5 -4,-5 0,-5 C4,-5 9,-5 15,0"/>
+                    <circle cx="0" cy="-8" r="2.2" fill="#b01c1c"/>
+                    <circle cx="0" cy="-13" r="1.6" fill="#b01c1c"/>
+                </g>
+            `;
+
+            const sideSwirl = `
+                <g fill="none" stroke="#b01c1c" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M0,-18 C8,-12 8,-4 0,0 C8,4 8,12 0,18"/>
+                </g>
+            `;
+
             return `
-            <svg class="frame-svg" viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                 <g fill="none" stroke="#b01c1c" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Базовая рамка-контур -->
-                    <rect x="18" y="18" width="204" height="284" rx="6" stroke-width="2.4"/>
-                    <rect x="22" y="22" width="196" height="276" rx="4" stroke-width="1" stroke-opacity="0.55"/>
+                    <!-- Двойной периметр строго по всей кнопке -->
+                    <rect x="${pad}" y="${pad}" width="${w - pad * 2}" height="${h - pad * 2}" rx="4" stroke-width="2"/>
+                    <rect x="${pad + 4}" y="${pad + 4}" width="${w - pad * 2 - 8}" height="${h - pad * 2 - 8}" rx="3" stroke-width="0.9" stroke-opacity="0.55"/>
 
-                    <!-- ВЕРХНИЙ ЛЕВЫЙ КРУПНЫЙ ФИГУРНЫЙ ЗАВИТОК (как на референсе) -->
-                    <g fill="#b01c1c" fill-opacity="0.22">
-                        <path d="M18,92 C34,88 44,72 36,56 C52,62 66,48 58,30 C74,36 86,20 76,10 C96,14 108,28 100,42 C116,36 126,18 114,6 C102,16 90,12 82,22 C72,34 64,48 48,46 C34,44 24,56 26,70 C28,82 16,86 18,92 Z" stroke-width="2"/>
-                        <path d="M18,68 C8,64 6,48 14,40 C22,32 32,38 30,48 C28,56 18,58 18,68 Z" stroke-width="1.8"/>
-                        <path d="M18,120 C6,116 4,100 12,92 C20,84 30,90 28,100 C26,108 16,110 18,120 Z" stroke-width="1.8"/>
-                    </g>
-                    <!-- Внутренние тонкие завитки в верхнем левом углу -->
-                    <path d="M24,86 C36,82 40,70 34,60 C26,50 38,38 48,42 C58,46 52,60 42,58" stroke-width="1.6"/>
-                    <path d="M40,28 C48,22 58,26 56,36 C54,44 42,42 38,34" stroke-width="1.5"/>
-                    <circle cx="28" cy="48" r="2.2" fill="#b01c1c"/>
-                    <circle cx="64" cy="24" r="2" fill="#b01c1c"/>
+                    <!-- Углы -->
+                    <g transform="translate(${pad},${pad})">${bigCorner}</g>
+                    <g transform="translate(${w - pad},${h - pad}) rotate(180)">${bigCorner}</g>
+                    <g transform="translate(${w - pad},${pad}) scale(-1,1)">${smallCorner}</g>
+                    <g transform="translate(${pad},${h - pad}) scale(1,-1)">${smallCorner}</g>
 
-                    <!-- ПРАВЫЙ НИЖНИЙ КРУПНЫЙ ФИГУРНЫЙ ЗАВИТОК (диагонально как на референсе) -->
-                    <g transform="translate(240,320) rotate(180)" fill="#b01c1c" fill-opacity="0.22">
-                        <path d="M18,92 C34,88 44,72 36,56 C52,62 66,48 58,30 C74,36 86,20 76,10 C96,14 108,28 100,42 C116,36 126,18 114,6 C102,16 90,12 82,22 C72,34 64,48 48,46 C34,44 24,56 26,70 C28,82 16,86 18,92 Z" stroke-width="2"/>
-                        <path d="M18,68 C8,64 6,48 14,40 C22,32 32,38 30,48 C28,56 18,58 18,68 Z" stroke-width="1.8"/>
-                        <path d="M18,120 C6,116 4,100 12,92 C20,84 30,90 28,100 C26,108 16,110 18,120 Z" stroke-width="1.8"/>
-                        <path d="M24,86 C36,82 40,70 34,60 C26,50 38,38 48,42 C58,46 52,60 42,58" stroke-width="1.6"/>
-                        <path d="M40,28 C48,22 58,26 56,36 C54,44 42,42 38,34" stroke-width="1.5"/>
-                        <circle cx="28" cy="48" r="2.2" fill="#b01c1c"/>
-                    </g>
+                    <!-- Центральные вензеля сверху и снизу (опущены внутрь, не задевают леденец) -->
+                    <g transform="translate(${w / 2},${pad + 2})">${topArch}</g>
+                    <g transform="translate(${w / 2},${h - pad - 2}) scale(1,-1)">${topArch}</g>
 
-                    <!-- ПРАВЫЙ ВЕРХНИЙ УГОЛ: изящный вензель -->
-                    <g transform="translate(240,0) scale(-1,1)">
-                        <path d="M18,12 C34,14 48,24 42,40 C36,52 22,48 22,36 C22,26 34,24 40,30" stroke-width="2" fill="#b01c1c" fill-opacity="0.16"/>
-                        <path d="M18,30 C10,34 8,46 16,52 C24,58 34,52 30,42" stroke-width="1.5"/>
-                    </g>
-
-                    <!-- ЛЕВЫЙ НИЖНИЙ УГОЛ: изящный вензель -->
-                    <g transform="translate(0,320) scale(1,-1)">
-                        <path d="M18,12 C34,14 48,24 42,40 C36,52 22,48 22,36 C22,26 34,24 40,30" stroke-width="2" fill="#b01c1c" fill-opacity="0.16"/>
-                        <path d="M18,30 C10,34 8,46 16,52 C24,58 34,52 30,42" stroke-width="1.5"/>
-                    </g>
-
-                    <!-- ТОНКИЕ ПРОДОЛЖЕНИЯ УЗОРА ПО СТОРОНАМ -->
-                    <!-- Верхняя дуга с завитками -->
-                    <path d="M95,18 C105,8 118,8 120,4 C122,8 135,8 145,18" stroke-width="1.8"/>
-                    <path d="M108,18 C114,13 126,13 132,18" stroke-width="1.2"/>
-                    <circle cx="120" cy="6" r="2" fill="#b01c1c"/>
-
-                    <!-- Нижняя дуга с завитками -->
-                    <path d="M95,302 C105,312 118,312 120,316 C122,312 135,312 145,302" stroke-width="1.8"/>
-                    <path d="M108,302 C114,307 126,307 132,302" stroke-width="1.2"/>
-                    <circle cx="120" cy="314" r="2" fill="#b01c1c"/>
-
-                    <!-- Боковые ответвления -->
-                    <path d="M18,150 C10,156 10,166 18,172 M18,186 C10,192 10,202 18,208" stroke-width="1.5"/>
-                    <path d="M222,150 C230,156 230,166 222,172 M222,186 C230,192 230,202 222,208" stroke-width="1.5"/>
+                    <!-- Боковые завитки по центру -->
+                    <g transform="translate(${pad + 2},${h / 2})">${sideSwirl}</g>
+                    <g transform="translate(${w - pad - 2},${h / 2}) scale(-1,1)">${sideSwirl}</g>
                 </g>
             </svg>`;
+        }
+
+        let framePending = false;
+        function updateFrames() {
+            if (framePending) return;
+            framePending = true;
+            requestAnimationFrame(() => {
+                framePending = false;
+                document.querySelectorAll('.card').forEach(card => {
+                    const box = card.querySelector('.frame-box');
+                    if (!box) return;
+                    const w = Math.round(box.clientWidth);
+                    const h = Math.round(box.clientHeight);
+                    if (w > 20 && h > 20) {
+                        box.innerHTML = buildAdaptiveOrnateSVG(w, h);
+                    }
+                });
+            });
         }
 
         function getCandySVG(idSuffix) {
@@ -587,7 +613,10 @@
             canvas.height = H;
         }
         resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            updateFrames();
+        });
 
         const snowflakes = [];
         const snowCount = 70;
@@ -694,7 +723,7 @@
             const card = document.createElement('div');
             card.classList.add('card');
             card.innerHTML = `
-                ${getOrnateRedFrameSVG()}
+                <div class="frame-box"></div>
                 <div class="candy">${getCandySVG(i)}</div>
                 <span class="card-number">${i}</span>
             `;
@@ -707,6 +736,13 @@
             });
 
             calendarGrid.appendChild(card);
+        }
+
+        requestAnimationFrame(updateFrames);
+
+        if (window.ResizeObserver) {
+            const ro = new ResizeObserver(() => updateFrames());
+            ro.observe(calendarGrid);
         }
 
         function openModal(day) {
