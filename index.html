@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -154,10 +155,10 @@
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
             grid-template-rows: repeat(3, minmax(0, 1fr));
-            gap: clamp(10px, 1.5vw, 24px);
+            gap: clamp(12px, 1.8vw, 26px);
             width: 100%;
             height: 100%;
-            padding: clamp(10px, 2vw, 28px);
+            padding: clamp(12px, 2.2vw, 30px);
             position: relative;
             z-index: 2;
         }
@@ -174,7 +175,7 @@
             background-size: cover;
             background-position: center;
             border: 2px solid #cfe7fb;
-            border-radius: 8px;
+            border-radius: 10px;
             position: relative;
             display: flex;
             align-items: center;
@@ -188,13 +189,14 @@
             overflow: hidden;
         }
 
-        .card::before {
-            content: '';
+        /* Белая резная рамка с завитками */
+        .frame-svg {
             position: absolute;
-            top: 6px; left: 6px; right: 6px; bottom: 6px;
-            border: 1px solid rgba(220, 240, 255, 0.75);
-            border-radius: 4px;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: 4;
         }
 
         .card .candy {
@@ -315,50 +317,58 @@
         .modal-buttons {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 18px;
             width: 100%;
             max-width: 420px;
             align-items: center;
         }
 
-        .close-btn,
-        .author-btn {
+        /* Кнопки с резными белыми рамками */
+        .carved-btn {
+            position: relative;
             display: block;
             width: 100%;
             background-color: #4d7ba3;
             background-image: 
-                linear-gradient(135deg, rgba(230, 245, 255, 0.4), rgba(160, 205, 245, 0.15)),
+                linear-gradient(135deg, rgba(230, 245, 255, 0.45), rgba(160, 205, 245, 0.2)),
                 url('frost.jpg');
             background-size: cover;
             background-position: center;
             color: #ffffff;
-            border: 1.5px solid #e0f2ff;
-            padding: 14px 30px;
+            border: none;
+            padding: 16px 32px;
             font-size: clamp(1rem, 1.5vw, 1.15rem);
             font-weight: bold;
-            border-radius: 25px;
+            border-radius: 14px;
             cursor: pointer;
             font-family: sans-serif;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 
                 0 0 14px rgba(200, 230, 255, 0.7),
-                inset 0 0 10px rgba(255, 255, 255, 0.4);
+                inset 0 0 12px rgba(255, 255, 255, 0.45);
             text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
             text-decoration: none;
+            overflow: hidden;
         }
 
-        .close-btn:hover,
-        .author-btn:hover {
+        .carved-btn .btn-frame {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .carved-btn:hover {
             transform: scale(1.03);
-            box-shadow: 0 0 24px rgba(230, 245, 255, 1);
+            box-shadow: 0 0 26px rgba(230, 245, 255, 1);
         }
 
         .author-btn {
             background-color: #6a3b5b;
             background-image: 
-                linear-gradient(135deg, rgba(255, 220, 240, 0.35), rgba(210, 140, 190, 0.2)),
+                linear-gradient(135deg, rgba(255, 220, 240, 0.4), rgba(210, 140, 190, 0.22)),
                 url('frost.jpg');
-            border-color: #ffd8f0;
         }
 
         @media (max-width: 900px) {
@@ -447,9 +457,25 @@
                 Желаю, чтобы твоя игра никогда не уходила в вечную загрузку и радовала новыми историями!
             </p>
             <div class="modal-buttons">
-                <button class="close-btn" onclick="closeModal()">Вернуться к календарю</button>
-                <a class="author-btn" href="https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30" target="_blank" rel="noopener noreferrer">
-                    Перейти на страничку автора
+                <button class="carved-btn" onclick="closeModal()">
+                    <svg class="btn-frame" viewBox="0 0 400 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14,4 L386,4 Q396,4 396,14 L396,46 Q396,56 386,56 L14,56 Q4,56 4,46 L4,14 Q4,4 14,4 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+                        <path d="M20,9 C6,9 6,25 20,25 C6,25 6,45 20,45 M380,9 C394,9 394,25 380,25 C394,25 394,45 380,45" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.85"/>
+                        <path d="M28,7 C35,2 42,12 49,7 M351,7 C358,2 365,12 372,7 M28,53 C35,58 42,48 49,53 M351,53 C358,58 365,48 372,53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"/>
+                        <circle cx="12" cy="30" r="2.5" fill="#ffffff"/>
+                        <circle cx="388" cy="30" r="2.5" fill="#ffffff"/>
+                    </svg>
+                    <span style="position:relative; z-index:2;">Вернуться к календарю</span>
+                </button>
+                <a class="carved-btn author-btn" href="https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30" target="_blank" rel="noopener noreferrer">
+                    <svg class="btn-frame" viewBox="0 0 400 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14,4 L386,4 Q396,4 396,14 L396,46 Q396,56 386,56 L14,56 Q4,56 4,46 L4,14 Q4,4 14,4 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9"/>
+                        <path d="M20,9 C6,9 6,25 20,25 C6,25 6,45 20,45 M380,9 C394,9 394,25 380,25 C394,25 394,45 380,45" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.85"/>
+                        <path d="M28,7 C35,2 42,12 49,7 M351,7 C358,2 365,12 372,7 M28,53 C35,58 42,48 49,53 M351,53 C358,58 365,48 372,53" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"/>
+                        <circle cx="12" cy="30" r="2.5" fill="#ffffff"/>
+                        <circle cx="388" cy="30" r="2.5" fill="#ffffff"/>
+                    </svg>
+                    <span style="position:relative; z-index:2;">Перейти на страничку автора</span>
                 </a>
             </div>
         </div>
@@ -466,82 +492,44 @@
         const giftTypes = ["Позпак", "Постройка", "Позпак", "Пресет", "Шаблон"];
 
         const dayData = {
-            1: {
-                phrase: "А вот и первый подарочек!",
-                title: giftTypes[0],
-                wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!"
-            },
-            2: {
-                phrase: "Ого, ты открыл уже второй подарок!",
-                title: giftTypes[1],
-                wish: "Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!"
-            },
-            3: {
-                phrase: "Ух ты, третий сюрприз уже у тебя!",
-                title: giftTypes[2],
-                wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!"
-            },
-            4: {
-                phrase: "Четвёртый подарочек — просто сказка!",
-                title: giftTypes[3],
-                wish: "Желаю, чтобы твои симы никогда не застревали в дверях и не грустили по пустякам!"
-            },
-            5: {
-                phrase: "Пятый сюрприз распаковывает праздник!",
-                title: giftTypes[4],
-                wish: "Пусть каждый твой билд получается шедевром, а вдохновение не покидает тебя!"
-            },
-            6: {
-                phrase: "Шестой подарочек — ты просто молодец!",
-                title: giftTypes[0],
-                wish: "Желаю, чтобы игра не вылетала в самый ответственный момент, а сохранения всегда были в порядке!"
-            },
-            7: {
-                phrase: "Седьмой сюрприз уже ждёт своего часа!",
-                title: giftTypes[1],
-                wish: "Пусть твои постройки собирают миллионы скачиваний, а участок всегда остаётся уютным!"
-            },
-            8: {
-                phrase: "Восьмой подарочек — волшебство в твоих руках!",
-                title: giftTypes[2],
-                wish: "Желаю, чтобы все аддоны и каталоги работали без ошибок и приносили только радость!"
-            },
-            9: {
-                phrase: "Девятый сюрприз — почти как Новый год!",
-                title: giftTypes[3],
-                wish: "Пусть твои симы живут долго и счастливо, а деревья в игре цветут круглый год!"
-            },
-            10: {
-                phrase: "Десятый подарочек — ты настоящий фанат Sims!",
-                title: giftTypes[4],
-                wish: "Желаю, чтобы твой компьютер тянул игру на максималках, а загрузка занимала секунды!"
-            },
-            11: {
-                phrase: "Одиннадцатый сюрприз — праздник продолжается!",
-                title: giftTypes[0],
-                wish: "Пусть ни один мод никогда не сломает твою игру, а контент радует глаз!"
-            },
-            12: {
-                phrase: "Двенадцатый подарочек — ещё чуть-чуть до финала!",
-                title: giftTypes[1],
-                wish: "Желаю, чтобы твои идеи для домов и семей всегда воплощались в жизнь с первого раза!"
-            },
-            13: {
-                phrase: "Тринадцатый сюрприз — счастливое число!",
-                title: giftTypes[2],
-                wish: "Пусть игра дарит только положительные эмоции, а глюки исчезают после перезапуска!"
-            },
-            14: {
-                phrase: "Четырнадцатый подарочек — ты почти собрал всё!",
-                title: giftTypes[3],
-                wish: "Желаю, чтобы твоя галерея пополнялась только шедеврами, а симы были самыми красивыми!"
-            },
-            15: {
-                phrase: "Пятнадцатый сюрприз — финальный аккорд праздника!",
-                title: giftTypes[4],
-                wish: "Пусть твой Sims 4 всегда работает идеально, а каждый запуск — как маленький праздник!"
-            }
+            1: { phrase: "А вот и первый подарочек!", title: giftTypes[0], wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!" },
+            2: { phrase: "Ого, ты открыл уже второй подарок!", title: giftTypes[1], wish: "Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!" },
+            3: { phrase: "Ух ты, третий сюрприз уже у тебя!", title: giftTypes[2], wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!" },
+            4: { phrase: "Четвёртый подарочек — просто сказка!", title: giftTypes[3], wish: "Желаю, чтобы твои симы никогда не застревали в дверях и не грустили по пустякам!" },
+            5: { phrase: "Пятый сюрприз распаковывает праздник!", title: giftTypes[4], wish: "Пусть каждый твой билд получается шедевром, а вдохновение не покидает тебя!" },
+            6: { phrase: "Шестой подарочек — ты просто молодец!", title: giftTypes[0], wish: "Желаю, чтобы игра не вылетала в самый ответственный момент, а сохранения всегда были в порядке!" },
+            7: { phrase: "Седьмой сюрприз уже ждёт своего часа!", title: giftTypes[1], wish: "Пусть твои постройки собирают миллионы скачиваний, а участок всегда остаётся уютным!" },
+            8: { phrase: "Восьмой подарочек — волшебство в твоих руках!", title: giftTypes[2], wish: "Желаю, чтобы все аддоны и каталоги работали без ошибок и приносили только радость!" },
+            9: { phrase: "Девятый сюрприз — почти как Новый год!", title: giftTypes[3], wish: "Пусть твои симы живут долго и счастливо, а деревья в игре цветут круглый год!" },
+            10: { phrase: "Десятый подарочек — ты настоящий фанат Sims!", title: giftTypes[4], wish: "Желаю, чтобы твой компьютер тянул игру на максималках, а загрузка занимала секунды!" },
+            11: { phrase: "Одиннадцатый сюрприз — праздник продолжается!", title: giftTypes[0], wish: "Пусть ни один мод никогда не сломает твою игру, а контент радует глаз!" },
+            12: { phrase: "Двенадцатый подарочек — ещё чуть-чуть до финала!", title: giftTypes[1], wish: "Желаю, чтобы твои идеи для домов и семей всегда воплощались в жизнь с первого раза!" },
+            13: { phrase: "Тринадцатый сюрприз — счастливое число!", title: giftTypes[2], wish: "Пусть игра дарит только положительные эмоции, а глюки исчезают после перезапуска!" },
+            14: { phrase: "Четырнадцатый подарочек — ты почти собрал всё!", title: giftTypes[3], wish: "Желаю, чтобы твоя галерея пополнялась только шедеврами, а симы были самыми красивыми!" },
+            15: { phrase: "Пятнадцатый сюрприз — финальный аккорд праздника!", title: giftTypes[4], wish: "Пусть твой Sims 4 всегда работает идеально, а каждый запуск — как маленький праздник!" }
         };
+
+        function getCarvedFrameSVG() {
+            return `
+            <svg class="frame-svg" viewBox="0 0 200 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Основная белая линия по контуру -->
+                <rect x="6" y="6" width="188" height="268" rx="10" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.92"/>
+                <rect x="11" y="11" width="178" height="258" rx="7" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.65"/>
+                <!-- Резные завитки по углам -->
+                <path d="M6,34 C22,34 22,14 42,14 C30,19 26,26 26,38" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.95"/>
+                <path d="M194,34 C178,34 178,14 158,14 C170,19 174,26 174,38" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.95"/>
+                <path d="M6,246 C22,246 22,266 42,266 C30,261 26,254 26,242" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.95"/>
+                <path d="M194,246 C178,246 178,266 158,266 C170,261 174,254 174,242" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.95"/>
+                <!-- Боковые резные элементы -->
+                <path d="M6,95 Q17,105 6,115 M194,95 Q183,105 194,115" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.9"/>
+                <path d="M6,165 Q17,175 6,185 M194,165 Q183,175 194,185" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.9"/>
+                <!-- Маленькие ромбики/точки -->
+                <circle cx="15" cy="15" r="2.2" fill="#ffffff"/>
+                <circle cx="185" cy="15" r="2.2" fill="#ffffff"/>
+                <circle cx="15" cy="265" r="2.2" fill="#ffffff"/>
+                <circle cx="185" cy="265" r="2.2" fill="#ffffff"/>
+            </svg>`;
+        }
 
         function getCandySVG(idSuffix) {
             return `
@@ -692,6 +680,7 @@
             const card = document.createElement('div');
             card.classList.add('card');
             card.innerHTML = `
+                ${getCarvedFrameSVG()}
                 <div class="candy">${getCandySVG(i)}</div>
                 <span class="card-number">${i}</span>
             `;
@@ -734,3 +723,4 @@
     </script>
 </body>
 </html>
+```
