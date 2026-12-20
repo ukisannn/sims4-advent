@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Sims 4 - Адвент-календарь (Иней на весь экран)</title>
+    <title>The Sims 4 — Адвент-календарь</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
             position: relative;
             overflow-x: hidden;
 
-            /* ИНЕЙ НА ВЕСЬ ЭКРАН: картинка frost.jpg + запасной SVG */
+            /* Фон с инеем */
             background-color: #1a2430;
             background-image: 
                 linear-gradient(rgba(10, 18, 28, 0.32), rgba(10, 18, 28, 0.48)),
@@ -53,6 +53,16 @@
             z-index: -1;
             pointer-events: none;
             background: radial-gradient(circle at center, transparent 25%, rgba(8, 16, 26, 0.6) 100%);
+        }
+
+        /* Канвас для фоновых снежинок и взрыва снежка */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
         }
 
         header {
@@ -101,7 +111,7 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
-        /* Сетка заполняет весь остаток экрана */
+        /* Сетка карточек */
         .calendar-grid {
             flex: 1 1 auto;
             display: grid;
@@ -115,7 +125,6 @@
             z-index: 2;
         }
 
-        /* Карточки растягиваются и заполняют ячейки */
         .card {
             width: 100%;
             height: 100%;
@@ -258,7 +267,6 @@
             text-shadow: 0 1px 5px rgba(0,0,0,0.9);
         }
 
-        /* Кнопка на весь экран по ширине/с инеем */
         .close-btn {
             width: 100%;
             max-width: 420px;
@@ -288,7 +296,6 @@
             box-shadow: 0 0 24px rgba(230, 245, 255, 1);
         }
 
-        /* На маленьких экранах разрешаем прокрутку, чтобы карточки не сплющились */
         @media (max-width: 900px) {
             html, body { height: auto; }
             body { overflow-y: auto; min-height: 100vh; }
@@ -308,6 +315,9 @@
     </style>
 </head>
 <body>
+
+    <!-- Канвас для снежинок -->
+    <canvas id="snow-canvas"></canvas>
 
     <header>
         <div class="title-wrapper">
@@ -344,11 +354,143 @@
             3: { title: "День 3: Уютный вечер", text: "Идеальное время заварить какао и построить домик в Санлит Тайдс." },
         };
 
+        // --- СНЕЖИНКИ И ЭФФЕКТ СНЕЖКА ---
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+
+        function resizeCanvas() {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = W;
+            canvas.height = H;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Фоновые падающие снежинки
+        const snowflakes = [];
+        const snowCount = 90;
+
+        for (let i = 0; i < snowCount; i++) {
+            snowflakes.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                r: Math.random() * 2.5 + 1,
+                speedY: Math.random() * 1.2 + 0.4,
+                speedX: Math.random() * 0.6 - 0.3,
+                angle: Math.random() * Math.PI * 2,
+                spin: (Math.random() - 0.5) * 0.02,
+                alpha: Math.random() * 0.5 + 0.4
+            });
+        }
+
+        // Частицы взрыва снежка (при клике)
+        const burstParticles = [];
+
+        function createSnowBurst(x, y) {
+            const count = 70;
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 10 + 3;
+                burstParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    r: Math.random() * 4 + 2,
+                    life: 1,
+                    decay: Math.random() * 0.025 + 0.015,
+                    alpha: 1
+                });
+            }
+        }
+
+        // Рисование снежинки-звездочки
+        function drawSnowflake(x, y, r, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.2;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#cce8ff';
+            
+            for (let i = 0; i < 6; i++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -r * 2);
+                ctx.stroke();
+
+                // Веточки
+                ctx.beginPath();
+                ctx.moveTo(0, -r * 1.2);
+                ctx.lineTo(-r * 0.5, -r * 1.5);
+                ctx.moveTo(0, -r * 1.2);
+                ctx.lineTo(r * 0.5, -r * 1.5);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Фоновый снег
+            snowflakes.forEach(f => {
+                f.y += f.speedY;
+                f.x += f.speedX + Math.sin(f.angle) * 0.4;
+                f.angle += f.spin;
+
+                if (f.y > H + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * W;
+                }
+                if (f.x > W + 10) f.x = -10;
+                if (f.x < -10) f.x = W + 10;
+
+                drawSnowflake(f.x, f.y, f.r * 0.7, f.alpha);
+            });
+
+            // 2. Взрыв снежка
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.96; // замедление
+                p.vy *= 0.96;
+                p.vy += 0.15; // гравитация
+                p.life -= p.decay;
+                p.alpha = Math.max(p.life, 0);
+
+                if (p.life <= 0) {
+                    burstParticles.splice(i, 1);
+                } else {
+                    drawSnowflake(p.x, p.y, p.r, p.alpha);
+                }
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        // --- ГЕНЕРАЦИЯ КАРТОЧЕК ---
         for (let i = 1; i <= totalDays; i++) {
             const card = document.createElement('div');
             card.classList.add('card');
             card.innerHTML = `<span class="card-number">${i}</span>`;
-            card.addEventListener('click', () => openModal(i));
+            
+            card.addEventListener('click', (e) => {
+                // Запускаем снежный взрыв в точке клика
+                createSnowBurst(e.clientX, e.clientY);
+                // Открываем окно с небольшой задержкой, чтобы увидеть разлёт
+                setTimeout(() => {
+                    openModal(i);
+                }, 180);
+            });
+
             calendarGrid.appendChild(card);
         }
 
