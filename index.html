@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sims 4 - Адвент-календарь (Иней на весь экран)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            color: #ffffff;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow-x: hidden;
+
+            /* ИНЕЙ НА ВЕСЬ ЭКРАН: картинка frost.jpg + запасной SVG */
+            background-color: #1a2430;
+            background-image: 
+                linear-gradient(rgba(10, 18, 28, 0.32), rgba(10, 18, 28, 0.48)),
+                url('frost.jpg'),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' seed='8'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='30'/%3E%3C/filter%3E%3Cg filter='url(%23f)' stroke='%23e8f4ff' fill='none' opacity='0.85'%3E%3Cpath d='M0,80 Q150,20 300,90 T600,60' stroke-width='3'/%3E%3Cpath d='M80,0 Q140,150 60,300' stroke-width='2.5'/%3E%3Cpath d='M450,0 Q380,140 520,300' stroke-width='3'/%3E%3Cpath d='M0,250 Q220,200 600,270' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover, cover, 600px 300px;
+            background-position: center, center, center;
+            background-repeat: no-repeat, no-repeat, repeat;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at center, transparent 25%, rgba(8, 16, 26, 0.6) 100%);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 20px 0;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+
+        .title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .plumbob {
+            width: 30px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffffff, #a8c9e8);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            box-shadow: 0 0 20px rgba(200, 230, 255, 0.9);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 
+                0 0 15px rgba(180, 220, 255, 0.9),
+                0 4px 15px rgba(0, 0, 0, 0.85);
+        }
+
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.2rem, 3vw, 2.2rem);
+            color: #d8ecff;
+            margin-top: -10px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Сетка заполняет весь остаток экрана */
+        .calendar-grid {
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: clamp(10px, 1.5vw, 25px);
+            width: 100%;
+            height: 100%;
+            padding: clamp(10px, 2vw, 30px);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Карточки растягиваются и заполняют ячейки */
+        .card {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            background-color: #1c2836;
+            background-image: 
+                linear-gradient(rgba(12, 22, 34, 0.22), rgba(12, 22, 34, 0.52)),
+                url('frost.jpg'),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Cfilter id='fc'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='4' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='20'/%3E%3C/filter%3E%3Cg filter='url(%23fc)' stroke='%23e8f4ff' fill='none' opacity='0.75'%3E%3Cpath d='M0,40 Q60,10 120,50 T200,30' stroke-width='2.5'/%3E%3Cpath d='M30,0 Q50,100 20,300' stroke-width='2'/%3E%3Cpath d='M150,0 Q130,120 180,300' stroke-width='2.5'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #cfe6fa;
+            border-radius: 8px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 
+                inset 0 0 0 4px rgba(12, 24, 38, 0.55),
+                inset 0 0 18px rgba(190, 225, 255, 0.55),
+                0 6px 18px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 1px solid rgba(220, 240, 255, 0.75);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .card::after {
+            content: '❄';
+            position: absolute;
+            top: 8px;
+            font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+            color: #ffffff;
+            opacity: 0.9;
+            text-shadow: 0 0 8px #ffffff;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: #ffffff;
+            box-shadow: 
+                0 10px 25px rgba(0, 0, 0, 0.7),
+                0 0 22px rgba(210, 235, 255, 0.95),
+                inset 0 0 0 4px rgba(12, 24, 38, 0.45),
+                inset 0 0 28px rgba(230, 245, 255, 0.85);
+            z-index: 3;
+        }
+
+        .card-number {
+            font-size: clamp(1.5rem, 4.5vw, 3.5rem);
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 
+                0 0 12px rgba(180, 220, 255, 0.95),
+                0 3px 12px rgba(0, 0, 0, 0.9);
+            user-select: none;
+            z-index: 2;
+        }
+
+        /* Окно */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 16, 28, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            width: 100%;
+            height: 100%;
+            max-width: 100vw;
+            max-height: 100vh;
+            border-radius: 0;
+            background-color: #1c2836;
+            background-image: 
+                linear-gradient(rgba(10, 18, 28, 0.38), rgba(10, 18, 28, 0.6)),
+                url('frost.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #d8ecff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: inset 0 0 60px rgba(220, 240, 255, 0.3);
+            transform: scale(0.95);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-day {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: #d8ecff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+        }
+
+        .modal-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 12px rgba(200, 230, 255, 0.9), 0 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .modal-text {
+            font-family: sans-serif;
+            font-size: clamp(1rem, 1.6vw, 1.25rem);
+            line-height: 1.6;
+            color: #f0f8ff;
+            margin-bottom: 30px;
+            max-width: 700px;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.9);
+        }
+
+        /* Кнопка на весь экран по ширине/с инеем */
+        .close-btn {
+            width: 100%;
+            max-width: 420px;
+            background-color: #2b4a6b;
+            background-image: 
+                linear-gradient(135deg, rgba(230, 245, 255, 0.45), rgba(160, 205, 245, 0.2)),
+                url('frost.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            border: 1.5px solid #e0f2ff;
+            padding: 14px 30px;
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: sans-serif;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 
+                0 0 14px rgba(200, 230, 255, 0.7),
+                inset 0 0 10px rgba(255, 255, 255, 0.5);
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 24px rgba(230, 245, 255, 1);
+        }
+
+        /* На маленьких экранах разрешаем прокрутку, чтобы карточки не сплющились */
+        @media (max-width: 900px) {
+            html, body { height: auto; }
+            body { overflow-y: auto; min-height: 100vh; }
+            .calendar-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-rows: auto;
+                height: auto;
+            }
+            .card { aspect-ratio: 2 / 3; }
+        }
+
+        @media (max-width: 600px) {
+            .calendar-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-wrapper">
+            <div class="plumbob"></div>
+            <h1>The Sims 4</h1>
+        </div>
+        <div class="subtitle">адвент-календарь</div>
+    </header>
+
+    <main class="calendar-grid" id="calendar"></main>
+
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-day" id="modal-day">День 1</div>
+            <h2 class="modal-title" id="modal-title">Сюрприз!</h2>
+            <p class="modal-text" id="modal-text">
+                Здесь может быть ваша ссылка, подарок, картинка или текст задания для этого дня.
+            </p>
+            <button class="close-btn" onclick="closeModal()">Вернуться к календарю</button>
+        </div>
+    </div>
+
+    <script>
+        const totalDays = 15; 
+        const calendarGrid = document.getElementById('calendar');
+        const modal = document.getElementById('modal');
+        const modalDay = document.getElementById('modal-day');
+        const modalTitle = document.getElementById('modal-title');
+        const modalText = document.getElementById('modal-text');
+
+        const dayData = {
+            1: { title: "День 1: Морозное начало", text: "Добро пожаловать в ледяной адвент-календарь The Sims 4!" },
+            2: { title: "День 2: Снежные узоры", text: "Скачайте новый зимний сет одежды и мебели для ваших персонажей." },
+            3: { title: "День 3: Уютный вечер", text: "Идеальное время заварить какао и построить домик в Санлит Тайдс." },
+        };
+
+        for (let i = 1; i <= totalDays; i++) {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.innerHTML = `<span class="card-number">${i}</span>`;
+            card.addEventListener('click', () => openModal(i));
+            calendarGrid.appendChild(card);
+        }
+
+        function openModal(day) {
+            modalDay.textContent = `Открыт день ${day}`;
+            if (dayData[day]) {
+                modalTitle.textContent = dayData[day].title;
+                modalText.textContent = dayData[day].text;
+            } else {
+                modalTitle.textContent = `Сюрприз дня №${day}`;
+                modalText.textContent = `Вы нажали на карточку ${day}. Здесь будет размещен контент для этого дня.`;
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+        });
+    </script>
+</body>
+</html>
