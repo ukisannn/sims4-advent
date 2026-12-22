@@ -22,6 +22,7 @@
             padding: 0;
         }
 
+        /* ФОН ПОКА БЕЛЫЙ */
         body {
             color: #4a2c2a;
             font-family: 'Playfair Display', serif;
@@ -33,16 +34,7 @@
             justify-content: space-between;
             position: relative;
             overflow-x: hidden;
-            background-color: #d8cec2;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background: radial-gradient(circle at center, transparent 40%, rgba(160, 145, 130, 0.25) 100%);
+            background-color: #ffffff;
         }
 
         #snow-canvas {
@@ -74,7 +66,7 @@
             height: 78px;
             position: relative;
             animation: float 3.5s ease-in-out infinite;
-            filter: drop-shadow(0 4px 10px rgba(90, 60, 50, 0.4));
+            filter: drop-shadow(0 4px 10px rgba(90, 60, 50, 0.25));
             flex-shrink: 0;
         }
 
@@ -136,80 +128,172 @@
             text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
         }
 
+        /* Компактная сетка 4×2 для 8 шаров по центру экрана */
         .calendar-grid {
             flex: 1 1 auto;
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            grid-template-rows: repeat(3, minmax(0, 1fr));
-            gap: clamp(14px, 2vw, 28px);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: clamp(16px, 2.5vw, 36px);
             width: 100%;
-            height: 100%;
-            padding: clamp(14px, 2.4vw, 32px);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: clamp(16px, 2vw, 32px) 20px;
             position: relative;
             z-index: 2;
+            place-items: center;
+            align-content: center;
         }
 
+        /* Кнопка в форме стеклянного шара без фона */
         .card {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            background-color: #e3dad0;
-            background-image: linear-gradient(145deg, #e7dfd6 0%, #d5cabf 100%);
-            border: 26px solid transparent;
-            border-image-source: url('frame.png');
-            border-image-slice: 120;
-            border-image-width: 26px;
-            border-image-repeat: round;
-            border-radius: 6px;
+            width: clamp(120px, 15vw, 175px);
+            aspect-ratio: 1 / 1;
+            background: transparent;
+            border: none;
+            border-radius: 50%;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 
-                inset 0 0 18px rgba(160, 140, 120, 0.35),
-                0 6px 16px rgba(105, 85, 70, 0.25);
-            overflow: hidden;
-        }
-
-        .card .candy {
-            position: absolute;
-            top: 46px;
-            width: clamp(24px, 2.5vw, 36px);
-            height: clamp(24px, 2.5vw, 36px);
-            pointer-events: none;
-            z-index: 3;
-            filter: drop-shadow(0 2px 4px rgba(80, 40, 30, 0.35));
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover .candy {
-            transform: rotate(25deg) scale(1.12);
+            transition: transform 0.35s ease, filter 0.35s ease;
+            filter: drop-shadow(0 8px 18px rgba(90, 60, 50, 0.22));
         }
 
         .card:hover {
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 
-                0 12px 24px rgba(105, 80, 65, 0.4),
-                inset 0 0 22px rgba(255, 255, 255, 0.5);
+            transform: translateY(-6px) scale(1.06);
+            filter: drop-shadow(0 14px 24px rgba(120, 80, 65, 0.35));
             z-index: 3;
         }
 
-        .card-number {
-            font-size: clamp(1.5rem, 4.5vw, 3.5rem);
-            color: #8c2222;
-            font-weight: 700;
-            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
-            user-select: none;
+        /* Внутренний контейнер стеклянного шара */
+        .snowglobe {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(180, 150, 140, 0.65);
+            box-shadow:
+                inset 0 0 24px rgba(255, 255, 255, 0.85),
+                inset 0 -12px 22px rgba(180, 150, 130, 0.28),
+                0 0 0 4px rgba(210, 190, 180, 0.35);
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7), rgba(235, 225, 218, 0.45) 55%, rgba(190, 170, 155, 0.35) 100%);
+        }
+
+        /* ФОНОВАЯ КАРТИНКА ШАРА (ВАШ ФАЙЛ snowglobe.png) */
+        .snowglobe-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Слой снега внутри шара — снежинок стало больше и они крупнее */
+        .globe-snow {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
             z-index: 2;
-            margin-top: 18px;
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        .globe-snow span {
+            position: absolute;
+            color: #ffffff;
+            opacity: 0.95;
+            text-shadow: 0 0 8px #ffffff, 0 0 12px rgba(180, 220, 255, 0.9);
+            animation: globeSnowFall linear infinite;
+            user-select: none;
+        }
+
+        /* Крупные снежинки разного размера и скорости */
+        .globe-snow span:nth-child(1)  { left: 10%; top: -18%; font-size: 18px; animation-duration: 3.2s; animation-delay: 0s; }
+        .globe-snow span:nth-child(2)  { left: 28%; top: -28%; font-size: 14px; animation-duration: 4.0s; animation-delay: 0.6s; }
+        .globe-snow span:nth-child(3)  { left: 45%; top: -15%; font-size: 20px; animation-duration: 2.8s; animation-delay: 1.1s; }
+        .globe-snow span:nth-child(4)  { left: 62%; top: -32%; font-size: 15px; animation-duration: 3.6s; animation-delay: 1.7s; }
+        .globe-snow span:nth-child(5)  { left: 78%; top: -22%; font-size: 19px; animation-duration: 3.0s; animation-delay: 0.3s; }
+        .globe-snow span:nth-child(6)  { left: 20%; top: -40%; font-size: 16px; animation-duration: 4.4s; animation-delay: 2.1s; }
+        .globe-snow span:nth-child(7)  { left: 54%; top: -45%; font-size: 22px; animation-duration: 3.4s; animation-delay: 0.9s; }
+        .globe-snow span:nth-child(8)  { left: 36%; top: -10%; font-size: 13px; animation-duration: 2.6s; animation-delay: 1.4s; }
+        .globe-snow span:nth-child(9)  { left: 70%; top: -50%; font-size: 17px; animation-duration: 4.1s; animation-delay: 2.5s; }
+        .globe-snow span:nth-child(10) { left: 86%; top: -35%; font-size: 14px; animation-duration: 3.5s; animation-delay: 0.2s; }
+        .globe-snow span:nth-child(11) { left: 15%; top: -55%; font-size: 21px; animation-duration: 3.9s; animation-delay: 1.9s; }
+        .globe-snow span:nth-child(12) { left: 48%; top: -60%; font-size: 16px; animation-duration: 3.1s; animation-delay: 1.0s; }
+
+        @keyframes globeSnowFall {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            12% { opacity: 1; }
+            85% { opacity: 0.9; }
+            100% { transform: translateY(190px) translateX(12px) rotate(200deg); opacity: 0; }
+        }
+
+        /* Блик стекла */
+        .snowglobe::after {
+            content: '';
+            position: absolute;
+            top: 11%;
+            left: 15%;
+            width: 28%;
+            height: 18%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.85) 0%, transparent 70%);
+            transform: rotate(-25deg);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* Число на шаре — хорошо выделяется и видно */
+        .card-number {
+            position: relative;
+            z-index: 4;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+            color: #7a1515;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.88);
+            width: clamp(44px, 5vw, 58px);
+            height: clamp(44px, 5vw, 58px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(176, 28, 28, 0.55);
+            box-shadow: 
+                0 3px 10px rgba(0, 0, 0, 0.25),
+                inset 0 0 8px rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+            user-select: none;
+        }
+
+        /* Подставка под шар */
+        .globe-base {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 68%;
+            height: 22px;
+            background: linear-gradient(180deg, #6e2b23 0%, #4a1712 60%, #300d09 100%);
+            border-radius: 50% / 35%;
+            box-shadow:
+                inset 0 3px 4px rgba(255, 210, 190, 0.35),
+                0 4px 8px rgba(40, 15, 10, 0.45);
+            z-index: 5;
+            border: 1px solid #8c3b30;
+            pointer-events: none;
         }
 
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(60, 42, 36, 0.72);
+            background: rgba(40, 25, 20, 0.55);
             backdrop-filter: blur(6px);
             display: flex;
             align-items: center;
@@ -232,8 +316,7 @@
             max-width: 100vw;
             max-height: 100vh;
             border-radius: 0;
-            background-color: #d8cec2;
-            background-image: radial-gradient(circle at center, #e2d9ce 0%, #cbbeb0 100%);
+            background-color: #ffffff;
             border: none;
             display: flex;
             flex-direction: column;
@@ -242,7 +325,7 @@
             padding: 30px 20px;
             text-align: center;
             position: relative;
-            box-shadow: inset 0 0 80px rgba(140, 118, 98, 0.35);
+            box-shadow: inset 0 0 60px rgba(180, 155, 140, 0.25);
             transform: scale(0.95);
             transition: transform 0.4s ease;
             overflow-y: auto;
@@ -277,12 +360,11 @@
             height: auto;
             object-fit: contain;
             border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(90, 65, 55, 0.3);
+            box-shadow: 0 4px 12px rgba(90, 65, 55, 0.25);
             border: 1px solid rgba(176, 28, 28, 0.25);
-            background: #e5dcd2;
+            background: #f7f3ef;
         }
 
-        /* Верхние фразы теперь под фотографиями — Montserrat Alternates Medium */
         .modal-day {
             font-family: 'Montserrat Alternates', sans-serif;
             font-weight: 500;
@@ -290,10 +372,8 @@
             font-size: clamp(1.1rem, 2.2vw, 1.5rem);
             color: #6e3b35;
             margin-bottom: 10px;
-            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
         }
 
-        /* Пожелания (текст) — Montserrat Alternates Medium Italic */
         .modal-text {
             font-family: 'Montserrat Alternates', sans-serif;
             font-weight: 500;
@@ -321,10 +401,10 @@
             justify-content: center;
             width: 100%;
             min-height: 64px;
-            background-color: #e5dcd2;
-            background-image: linear-gradient(135deg, #ede5dc 0%, #d5c8bc 100%);
+            background-color: #f3ebe3;
+            background-image: linear-gradient(135deg, #ffffff 0%, #e7dcd2 100%);
             color: #7a1f1f;
-            border: 1px solid rgba(176, 28, 28, 0.25);
+            border: 1px solid rgba(176, 28, 28, 0.3);
             border-radius: 12px;
             padding: 16px 32px;
             font-size: clamp(1rem, 1.5vw, 1.15rem);
@@ -334,41 +414,28 @@
             transition: transform 0.2s, box-shadow 0.2s;
             text-decoration: none;
             overflow: hidden;
-            box-shadow: 
-                inset 0 0 14px rgba(150, 125, 110, 0.3),
-                0 4px 12px rgba(90, 65, 55, 0.2);
+            box-shadow: 0 4px 12px rgba(90, 65, 55, 0.12);
         }
 
         .carved-btn span {
             position: relative;
             z-index: 2;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
         }
 
         .carved-btn:hover {
             transform: scale(1.03);
-            box-shadow: 0 8px 20px rgba(110, 75, 65, 0.35);
-        }
-
-        .author-btn {
-            background-color: #e5dcd2;
-            background-image: linear-gradient(135deg, #ede5dc 0%, #d5c8bc 100%);
-        }
-
-        @media (max-width: 900px) {
-            html, body { height: auto; }
-            body { overflow-y: auto; min-height: 100vh; }
-            .calendar-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-template-rows: auto;
-                height: auto;
-            }
-            .card { aspect-ratio: 2 / 3; }
+            box-shadow: 0 8px 20px rgba(110, 75, 65, 0.25);
         }
 
         @media (max-width: 600px) {
             .calendar-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: repeat(4, minmax(0, 1fr));
+                max-width: 420px;
+                gap: 28px;
+            }
+            .card {
+                width: clamp(110px, 40vw, 150px);
             }
             .character-gallery img {
                 max-height: 200px;
@@ -457,7 +524,7 @@
     </div>
 
     <script>
-        const totalDays = 15; 
+        const totalDays = 8; 
         const calendarGrid = document.getElementById('calendar');
         const modal = document.getElementById('modal');
         const modalDay = document.getElementById('modal-day');
@@ -465,7 +532,7 @@
         const modalText = document.getElementById('modal-text');
         const characterGallery = document.getElementById('character-gallery');
 
-        const giftTypes = ["Персонажи", "Постройка", "Персонажи", "Пресет", "Шаблон"];
+        const giftTypes = ["Персонажи", "Постройка", "Персонажи", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
 
         const dayData = {
             1: { phrase: "А вот и первый подарочек!", title: "Персонажи", wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!", images: ["char1.jpg", "char2.jpg"] },
@@ -473,47 +540,10 @@
             3: { phrase: "Ух ты, третий сюрприз уже у тебя!", title: giftTypes[2], wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!" },
             4: { phrase: "Четвёртый подарочек — просто сказка!", title: giftTypes[3], wish: "Желаю, чтобы твои симы никогда не застревали в дверях и не грустили по пустякам!" },
             5: { phrase: "Пятый сюрприз распаковывает праздник!", title: giftTypes[4], wish: "Пусть каждый твой билд получается шедевром, а вдохновение не покидает тебя!" },
-            6: { phrase: "Шестой подарочек — ты просто молодец!", title: giftTypes[0], wish: "Желаю, чтобы игра не вылетала в самый ответственный момент, а сохранения всегда были в порядке!" },
-            7: { phrase: "Седьмой сюрприз уже ждёт своего часа!", title: giftTypes[1], wish: "Пусть твои постройки собирают миллионы скачиваний, а участок всегда остаётся уютным!" },
-            8: { phrase: "Восьмой подарочек — волшебство в твоих руках!", title: giftTypes[2], wish: "Желаю, чтобы все аддоны и каталоги работали без ошибок и приносили только радость!" },
-            9: { phrase: "Девятый сюрприз — почти как Новый год!", title: giftTypes[3], wish: "Пусть твои симы живут долго и счастливо, а деревья в игре цветут круглый год!" },
-            10: { phrase: "Десятый подарочек — ты настоящий фанат Sims!", title: giftTypes[4], wish: "Желаю, чтобы твой компьютер тянул игру на максималках, а загрузка занимала секунды!" },
-            11: { phrase: "Одиннадцатый сюрприз — праздник продолжается!", title: giftTypes[0], wish: "Пусть ни один мод никогда не сломает твою игру, а контент радует глаз!" },
-            12: { phrase: "Двенадцатый подарочек — ещё чуть-чуть до финала!", title: giftTypes[1], wish: "Желаю, чтобы твои идеи для домов и семей всегда воплощались в жизнь с первого раза!" },
-            13: { phrase: "Тринадцатый сюрприз — счастливое число!", title: giftTypes[2], wish: "Пусть игра дарит только положительные эмоции, а глюки исчезают после перезапуска!" },
-            14: { phrase: "Четырнадцатый подарочек — ты почти собрал всё!", title: giftTypes[3], wish: "Желаю, чтобы твоя галерея пополнялась только шедеврами, а симы были самыми красивыми!" },
-            15: { phrase: "Пятнадцатый сюрприз — финальный аккорд праздника!", title: giftTypes[4], wish: "Пусть твой Sims 4 всегда работает идеально, а каждый запуск — как маленький праздник!" }
+            6: { phrase: "Шестой подарочек — ты просто молодец!", title: giftTypes[5], wish: "Желаю, чтобы игра не вылетала в самый ответственный момент, а сохранения всегда были в порядке!" },
+            7: { phrase: "Седьмой сюрприз уже ждёт своего часа!", title: giftTypes[6], wish: "Пусть твои постройки собирают миллионы скачиваний, а участок всегда остаётся уютным!" },
+            8: { phrase: "Восьмой подарочек — волшебство в твоих руках!", title: giftTypes[7], wish: "Желаю, чтобы все аддоны и каталоги работали без ошибок и приносили только радость!" }
         };
-
-        function getCandySVG(idSuffix) {
-            return `
-            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="candyBase${idSuffix}" cx="38%" cy="34%" r="65%">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="70%" stop-color="#f7f2ea"/>
-                        <stop offset="100%" stop-color="#dfd5c6"/>
-                    </radialGradient>
-                    <clipPath id="candyClip${idSuffix}">
-                        <circle cx="50" cy="50" r="46"/>
-                    </clipPath>
-                </defs>
-                <circle cx="50" cy="50" r="47" fill="#c81e1e" stroke="#f0e4e4" stroke-width="1.5"/>
-                <g clip-path="url(#candyClip${idSuffix})">
-                    <circle cx="50" cy="50" r="46" fill="url(#candyBase${idSuffix})"/>
-                    <path d="M50,50 C58,28 78,16 98,24 C76,28 68,44 50,50 Z" fill="#cf1b1b"/>
-                    <path d="M50,50 C74,44 94,58 96,86 C82,68 66,62 50,50 Z" fill="#cf1b1b"/>
-                    <path d="M50,50 C56,74 44,94 16,98 C34,84 40,68 50,50 Z" fill="#cf1b1b"/>
-                    <path d="M50,50 C32,56 12,44 4,16 C18,34 34,40 50,50 Z" fill="#cf1b1b"/>
-                    <path d="M50,50 C34,38 36,14 58,2 C46,20 48,36 50,50 Z" fill="#cf1b1b"/>
-                    <path d="M50,50 C64,68 86,72 96,48 C82,58 66,58 50,50 Z" fill="#cf1b1b"/>
-                    <ellipse cx="34" cy="27" rx="15" ry="7" fill="#ffffff" opacity="0.6" transform="rotate(-25 34 27)"/>
-                    <circle cx="66" cy="70" r="4" fill="#ffffff" opacity="0.45"/>
-                    <circle cx="27" cy="63" r="3" fill="#ffffff" opacity="0.4"/>
-                </g>
-                <circle cx="50" cy="50" r="46" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.55"/>
-            </svg>`;
-        }
 
         const canvas = document.getElementById('snow-canvas');
         const ctx = canvas.getContext('2d');
@@ -569,10 +599,10 @@
             ctx.save();
             ctx.translate(x, y);
             ctx.globalAlpha = alpha;
-            ctx.strokeStyle = '#ffffff';
+            ctx.strokeStyle = '#9e3b33';
             ctx.lineWidth = 1.2;
-            ctx.shadowBlur = 6;
-            ctx.shadowColor = '#8c2222';
+            ctx.shadowBlur = 4;
+            ctx.shadowColor = '#ffffff';
             
             for (let i = 0; i < 6; i++) {
                 ctx.rotate(Math.PI / 3);
@@ -630,12 +660,31 @@
         }
         animateSnow();
 
+        // Создаём 8 кнопок-шаров без леденцов, с крупными снежинками внутри
         for (let i = 1; i <= totalDays; i++) {
             const card = document.createElement('div');
             card.classList.add('card');
             card.innerHTML = `
-                <div class="candy">${getCandySVG(i)}</div>
-                <span class="card-number">${i}</span>
+                <div class="snowglobe">
+                    <!-- ВАЖНО: прикрепите файл шара в формате PNG с именем snowglobe.png в тот же репозиторий, где лежит index.html -->
+                    <img class="snowglobe-bg" src="snowglobe.png" alt="Снежный шар" onerror="this.style.display='none'">
+                    <div class="globe-snow">
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                        <span>❄</span>
+                    </div>
+                    <span class="card-number">${i}</span>
+                </div>
+                <div class="globe-base"></div>
             `;
             
             card.addEventListener('click', (e) => {
