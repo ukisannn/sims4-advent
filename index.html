@@ -301,7 +301,7 @@
 
         .modal-content {
             width: min(460px, 92vw);
-            max-height: 88vh;
+            max-height: 90vh;
             border-radius: 22px;
             border: 28px solid transparent;
             border-image-source: url('frame.png');
@@ -320,10 +320,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 22px 18px;
+            padding: 20px 18px;
             text-align: center;
             position: relative;
-            overflow: visible;
+            overflow-y: auto;
+            overflow-x: hidden;
             transform: scale(0.9);
             transition: transform 0.35s ease;
         }
@@ -337,35 +338,31 @@
             font-size: clamp(1.8rem, 3.6vw, 2.6rem);
             font-weight: 400;
             color: #fff3e0;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
         }
 
-        /* Галерея теперь подстраивается ровно под формат вставленного фото без пустых полей */
+        /* Галерея: рамка точно повторяет формат фото, без обрезки и пустых полей */
         .character-gallery {
-            display: inline-flex;
+            display: flex;
             justify-content: center;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             margin: 6px auto 12px;
             max-width: 100%;
-            width: auto;
-            padding: 0;
-            background: transparent;
-            border-radius: 12px;
-            overflow: hidden;
-            line-height: 0;
+            width: 100%;
+            flex-wrap: nowrap;
         }
 
         .character-gallery img {
-            max-width: 100%;
-            max-height: 240px;
             width: auto;
             height: auto;
+            max-width: calc(50% - 4px);
+            max-height: 270px;
             object-fit: contain;
             border-radius: 10px;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 235, 200, 0.4);
+            border: 1px solid rgba(255, 235, 200, 0.45);
             background: transparent;
             display: block;
         }
@@ -374,10 +371,6 @@
             display: inline-flex;
             width: auto;
             max-width: 100%;
-            margin: 6px auto 12px;
-            padding: 0;
-            border-radius: 12px;
-            overflow: hidden;
         }
 
         .character-gallery.single img {
@@ -389,8 +382,8 @@
             border-radius: 10px;
             border: 2px solid rgba(255, 235, 200, 0.55);
             background: transparent;
-            display: block;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+            display: block;
         }
 
         .modal-day {
@@ -413,7 +406,7 @@
             font-size: clamp(0.82rem, 1.25vw, 0.96rem);
             line-height: 1.45;
             color: #f5e9dc;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             max-width: 100%;
             text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
         }
@@ -421,7 +414,7 @@
         .modal-buttons {
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             width: 100%;
             max-width: 320px;
             align-items: center;
@@ -433,7 +426,7 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            min-height: 52px;
+            min-height: 50px;
             background-color: #f3ebe3;
             background-image: linear-gradient(135deg, #ffffff 0%, #e7dcd2 100%);
             color: #7a1f1f;
@@ -467,8 +460,8 @@
             }
             body {
                 justify-content: flex-start;
-                padding-top: 22px;
-                padding-bottom: 30px;
+                padding-top: 20px;
+                padding-bottom: 28px;
                 overflow-y: auto;
             }
             .calendar-grid {
@@ -488,11 +481,15 @@
                 padding: 16px 14px;
                 border-radius: 18px;
             }
+            .character-gallery {
+                gap: 6px;
+            }
             .character-gallery img {
-                max-height: 200px;
+                max-width: calc(50% - 3px);
+                max-height: 230px;
             }
             .character-gallery.single img {
-                max-height: 280px;
+                max-height: 300px;
             }
             .modal-day,
             .modal-text {
@@ -818,7 +815,7 @@
             }
 
             if (day === 1) {
-                characterGallery.style.display = "inline-flex";
+                characterGallery.style.display = "flex";
                 characterGallery.innerHTML = `
                     <img src="char1.jpg" alt="Франциска Флорес">
                     <img src="char2.jpg" alt="Иэн Хангсен">
