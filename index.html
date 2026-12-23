@@ -320,7 +320,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 18px 16px;
+            padding: 18px 16px 26px;
             text-align: center;
             position: relative;
             overflow-y: auto;
@@ -435,7 +435,6 @@
             width: 100%;
             max-width: 320px;
             align-items: center;
-            padding-bottom: 4px;
         }
 
         .carved-btn {
@@ -444,13 +443,14 @@
             align-items: center;
             justify-content: center;
             width: 100%;
+            height: auto;
             min-height: 50px;
             background-color: #f3ebe3;
             background-image: linear-gradient(135deg, #ffffff 0%, #e7dcd2 100%);
             color: #7a1f1f;
             border: 1px solid rgba(255, 235, 200, 0.55);
             border-radius: 14px;
-            padding: 12px 22px;
+            padding: 12px 20px;
             font-size: clamp(0.85rem, 1.25vw, 0.98rem);
             line-height: 1.25;
             font-weight: bold;
@@ -458,16 +458,17 @@
             font-family: 'Montserrat Alternates', sans-serif;
             transition: transform 0.2s, box-shadow 0.2s;
             text-decoration: none;
-            overflow: visible;
+            overflow: hidden;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            white-space: normal;
+            text-align: center;
         }
 
         .carved-btn span {
             position: relative;
             z-index: 2;
             display: block;
-            text-align: center;
-            word-wrap: break-word;
+            width: 100%;
         }
 
         .carved-btn:hover {
@@ -500,33 +501,43 @@
                 width: min(390px, 92vw);
                 border-width: 18px;
                 border-image-width: 18px;
-                padding: 14px 12px 16px;
+                padding: 12px 12px 18px;
                 border-radius: 16px;
+                max-height: 92vh;
+            }
+            .modal-title {
+                font-size: clamp(1.5rem, 5vw, 1.9rem);
+                margin-bottom: 6px;
             }
             .character-gallery.two {
                 gap: 6px;
             }
             .character-gallery.two img {
                 max-width: calc(50% - 3px);
-                max-height: 230px;
+                max-height: 200px;
             }
             .character-gallery.single img {
-                max-height: 320px;
+                max-height: 270px;
             }
             .modal-day,
             .modal-text {
-                font-size: clamp(0.78rem, 2vw, 0.9rem);
+                font-size: clamp(0.76rem, 2vw, 0.88rem);
+                margin-bottom: 8px;
+            }
+            .modal-text {
+                margin-bottom: 14px;
             }
             .modal-buttons {
-                gap: 10px;
+                gap: 8px;
                 max-width: 100%;
             }
             .carved-btn {
-                min-height: 46px;
-                padding: 10px 14px;
-                font-size: 0.86rem;
-                line-height: 1.25;
+                min-height: auto;
+                padding: 8px 10px;
+                font-size: clamp(0.74rem, 1.9vw, 0.84rem);
+                line-height: 1.2;
                 border-radius: 12px;
+                overflow: visible;
             }
         }
     </style>
