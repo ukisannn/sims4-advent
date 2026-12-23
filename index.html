@@ -374,15 +374,17 @@
             border: 2px solid rgba(255, 235, 200, 0.45);
         }
 
+        /* Верхняя фраза теперь оформлена как пожелание (единый шрифт Montserrat Alternates Italic) */
         .modal-day {
             font-family: 'Montserrat Alternates', sans-serif;
-            font-weight: 700;
-            font-style: normal;
-            font-size: clamp(0.95rem, 1.8vw, 1.2rem);
-            color: #fff3e0;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+            font-weight: 500;
+            font-style: italic;
+            font-size: clamp(0.82rem, 1.25vw, 0.96rem);
+            line-height: 1.45;
+            color: #f5e9dc;
+            margin-bottom: 20px;
             max-width: 100%;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
             word-wrap: break-word;
         }
 
@@ -390,7 +392,7 @@
             font-family: 'Montserrat Alternates', sans-serif;
             font-weight: 500;
             font-style: italic;
-            font-size: clamp(0.78rem, 1.2vw, 0.92rem);
+            font-size: clamp(0.82rem, 1.25vw, 0.96rem);
             line-height: 1.45;
             color: #f5e9dc;
             margin-bottom: 20px;
@@ -474,11 +476,9 @@
             .character-gallery.single img {
                 max-height: 250px;
             }
-            .modal-day {
-                font-size: clamp(0.95rem, 2.2vw, 1.15rem);
-            }
+            .modal-day,
             .modal-text {
-                font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+                font-size: clamp(0.78rem, 1.8vw, 0.9rem);
             }
         }
     </style>
@@ -546,10 +546,10 @@
                 <img src="char2.jpg" alt="Иэн Хангсен">
             </div>
 
-            <div class="modal-day" id="modal-day">А вот и первый подарочек!</div>
+            <div class="modal-day" id="modal-day">А вот и первый подарочек от lenwyrm</div>
 
             <p class="modal-text" id="modal-text">
-                С любовью от lenwyrm! Желаю, чтобы твоя игра никогда не уходила в вечную загрузку и радовала новыми историями!
+                Желаю, чтобы твоя игра никогда не уходила в вечную загрузку и радовала новыми историями!
             </p>
             <div class="modal-buttons">
                 <button class="carved-btn" onclick="closeModal()">
@@ -578,18 +578,19 @@
 
         const giftTypes = ["Персонажи", "Шаблон", "Персонажи", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
 
+        /* В phrase вставляйте ник автора, он выведется в едином стиле с пожеланием */
         const dayData = {
             1: {
-                phrase: "А вот и первый подарочек!",
+                phrase: "А вот и первый подарочек от lenwyrm",
                 title: "Персонажи",
-                wish: "С любовью от lenwyrm! Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!",
+                wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!",
                 images: ["char1.jpg", "char2.jpg"],
                 authorUrl: defaultAuthorUrl
             },
             2: {
-                phrase: "Ого, ты открыл уже второй подарок!",
+                phrase: "Ого, ты открыл уже второй подарок от maneko!",
                 title: "Шаблон",
-                wish: "С любовью от maneko! Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!",
+                wish: "Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!",
                 images: ["template.png"],
                 authorUrl: secondAuthorUrl
             },
