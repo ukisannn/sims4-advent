@@ -127,26 +127,27 @@
             text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
         }
 
-        /* Компактная сетка 4×2 для 8 шаров по центру экрана */
+        /* Компактная сетка 4×2: минимальные отступы, кнопки-шары рядом друг с другом */
         .calendar-grid {
             flex: 1 1 auto;
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            gap: clamp(16px, 2.5vw, 36px);
+            grid-template-columns: repeat(4, max-content);
+            grid-template-rows: repeat(2, max-content);
+            gap: clamp(10px, 1.4vw, 18px);
             width: 100%;
-            max-width: 940px;
+            max-width: 780px;
             margin: 0 auto;
-            padding: clamp(16px, 2vw, 32px) 20px;
+            padding: clamp(12px, 1.5vw, 24px) 16px;
             position: relative;
             z-index: 2;
-            place-items: center;
+            justify-content: center;
             align-content: center;
+            justify-items: center;
         }
 
-        /* Кнопка — это сам шар, без лишних внешних колец и без подставки */
+        /* Кнопка — стеклянный шар */
         .card {
-            width: clamp(125px, 15.5vw, 185px);
+            width: clamp(115px, 14vw, 165px);
             aspect-ratio: 1 / 1;
             background: transparent;
             border: none;
@@ -166,7 +167,6 @@
             z-index: 3;
         }
 
-        /* Круглая форма кнопки — сам стеклянный шар */
         .snowglobe {
             position: relative;
             width: 100%;
@@ -179,7 +179,7 @@
             justify-content: center;
         }
 
-        /* ВАШ ФАЙЛ ШАРА: snowglobe.png (заполняет кнопку ровно по кругу) */
+        /* ВАШ ФАЙЛ ШАРА: snowglobe.png */
         .snowglobe-bg {
             position: absolute;
             inset: 0;
@@ -191,7 +191,7 @@
             z-index: 1;
         }
 
-        /* Слой летящего снега строго внутри круга шара */
+        /* Летящий снег внутри шара */
         .globe-snow {
             position: absolute;
             inset: 0;
@@ -230,28 +230,27 @@
             100% { transform: translateY(190px) translateX(10px) rotate(200deg); opacity: 0; }
         }
 
-        /* Число ровно по центру шара, с хорошей читаемостью */
-        .card-number {
+        /* Картинка-цифра вместо текстовой цифры */
+        .card-number-img {
+            position: relative;
+            z-index: 4;
+            width: 46%;
+            height: auto;
+            max-height: 46%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+        }
+
+        /* На случай если картинки цифры ещё не загружены — запасной текстовый номер */
+        .card-number-fallback {
             position: relative;
             z-index: 4;
             font-family: 'Playfair Display', serif;
-            font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
             color: #7a1515;
             font-weight: 700;
-            background: rgba(255, 255, 255, 0.88);
-            width: clamp(44px, 4.8vw, 56px);
-            height: clamp(44px, 4.8vw, 56px);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(176, 28, 28, 0.6);
-            box-shadow: 
-                0 3px 10px rgba(0, 0, 0, 0.25),
-                inset 0 0 8px rgba(255, 255, 255, 0.95);
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
-            user-select: none;
-            transform: translateY(2px);
+            display: none;
         }
 
         .modal-overlay {
@@ -393,13 +392,13 @@
 
         @media (max-width: 600px) {
             .calendar-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                grid-template-rows: repeat(4, minmax(0, 1fr));
-                max-width: 420px;
-                gap: 28px;
+                grid-template-columns: repeat(2, max-content);
+                grid-template-rows: repeat(4, max-content);
+                gap: 14px;
+                max-width: 360px;
             }
             .card {
-                width: clamp(115px, 40vw, 155px);
+                width: clamp(115px, 40vw, 150px);
             }
             .character-gallery img {
                 max-height: 200px;
@@ -624,13 +623,13 @@
         }
         animateSnow();
 
-        // Создаём 8 кнопок-шаров: без лишних обручей, цифра строго по центру шара
+        // Создаём 8 кнопок-шаров: картинка-цифра num1.png ... num8.png
         for (let i = 1; i <= totalDays; i++) {
             const card = document.createElement('div');
             card.classList.add('card');
             card.innerHTML = `
                 <div class="snowglobe">
-                    <!-- ВАШ ФАЙЛ: snowglobe.png (круглый шар с прозрачным фоном, загружается в корень репозитория) -->
+                    <!-- ВАШ ФАЙЛ ШАРА: snowglobe.png -->
                     <img class="snowglobe-bg" src="snowglobe.png" alt="Снежный шар" onerror="this.style.display='none'">
                     <div class="globe-snow">
                         <span>❄</span>
@@ -646,7 +645,9 @@
                         <span>❄</span>
                         <span>❄</span>
                     </div>
-                    <span class="card-number">${i}</span>
+                    <!-- ВАШИ ФАЙЛЫ ЦИФР: num1.png, num2.png ... num8.png -->
+                    <img class="card-number-img" src="num${i}.png" alt="${i}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="card-number-fallback">${i}</span>
                 </div>
             `;
             
