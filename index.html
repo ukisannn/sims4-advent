@@ -374,7 +374,6 @@
             border: 2px solid rgba(255, 235, 200, 0.45);
         }
 
-        /* Фраза с ником: тот же Montserrat Alternates, но без наклона и чуть пожирнее */
         .modal-day {
             font-family: 'Montserrat Alternates', sans-serif;
             font-weight: 700;
@@ -575,10 +574,10 @@
 
         const defaultAuthorUrl = "https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30";
         const secondAuthorUrl = "https://boosty.to/majckijj/posts/8a959fa4-7a73-434b-be82-11da264a497a";
+        const thirdAuthorUrl = "https://boosty.to/nanabaker/posts/dc8c6642-c34d-4481-a59d-93021e0399e2";
 
-        const giftTypes = ["Персонажи", "Шаблон", "Персонажи", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
+        const giftTypes = ["Персонажи", "Шаблон", "Позпак", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
 
-        /* В phrase вставляйте ник автора с восклицательным знаком */
         const dayData = {
             1: {
                 phrase: "А вот и первый подарочек от lenwyrm!",
@@ -596,9 +595,10 @@
             },
             3: {
                 phrase: "Ух ты, третий сюрприз уже у тебя!",
-                title: giftTypes[2],
+                title: "Позпак",
                 wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!",
-                authorUrl: defaultAuthorUrl
+                images: ["pose3.png"],
+                authorUrl: thirdAuthorUrl
             },
             4: {
                 phrase: "Четвёртый подарочек — просто сказка!",
@@ -809,6 +809,12 @@
                 characterGallery.classList.add('single');
                 characterGallery.innerHTML = `
                     <img src="template.png" alt="Шаблон">
+                `;
+            } else if (day === 3) {
+                characterGallery.style.display = "flex";
+                characterGallery.classList.add('single');
+                characterGallery.innerHTML = `
+                    <img src="pose3.png" alt="Позпак">
                 `;
             } else {
                 characterGallery.style.display = "none";
