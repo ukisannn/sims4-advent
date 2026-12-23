@@ -341,38 +341,56 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
         }
 
+        /* Галерея теперь подстраивается ровно под формат вставленного фото без пустых полей */
         .character-gallery {
-            display: flex;
+            display: inline-flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
-            margin: 6px 0 12px;
+            gap: 6px;
+            margin: 6px auto 12px;
             max-width: 100%;
-            width: 100%;
-            flex-wrap: wrap;
+            width: auto;
+            padding: 0;
+            background: transparent;
+            border-radius: 12px;
+            overflow: hidden;
+            line-height: 0;
         }
 
         .character-gallery img {
-            width: calc(50% - 5px);
-            max-height: 260px;
+            max-width: 100%;
+            max-height: 240px;
+            width: auto;
             height: auto;
             object-fit: contain;
-            border-radius: 12px;
+            border-radius: 10px;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 235, 200, 0.35);
-            background: #f7f3ef;
+            border: 1px solid rgba(255, 235, 200, 0.4);
+            background: transparent;
             display: block;
         }
 
-        .character-gallery.single img {
-            width: 100%;
+        .character-gallery.single {
+            display: inline-flex;
+            width: auto;
             max-width: 100%;
-            max-height: 340px;
-            height: auto;
-            object-fit: contain;
+            margin: 6px auto 12px;
+            padding: 0;
             border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .character-gallery.single img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 235, 200, 0.55);
             background: transparent;
-            border: 2px solid rgba(255, 235, 200, 0.45);
+            display: block;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
         }
 
         .modal-day {
@@ -471,7 +489,7 @@
                 border-radius: 18px;
             }
             .character-gallery img {
-                max-height: 210px;
+                max-height: 200px;
             }
             .character-gallery.single img {
                 max-height: 280px;
@@ -800,19 +818,19 @@
             }
 
             if (day === 1) {
-                characterGallery.style.display = "flex";
+                characterGallery.style.display = "inline-flex";
                 characterGallery.innerHTML = `
                     <img src="char1.jpg" alt="Франциска Флорес">
                     <img src="char2.jpg" alt="Иэн Хангсен">
                 `;
             } else if (day === 2) {
-                characterGallery.style.display = "flex";
+                characterGallery.style.display = "inline-flex";
                 characterGallery.classList.add('single');
                 characterGallery.innerHTML = `
                     <img src="template.png" alt="Шаблон">
                 `;
             } else if (day === 3) {
-                characterGallery.style.display = "flex";
+                characterGallery.style.display = "inline-flex";
                 characterGallery.classList.add('single');
                 characterGallery.innerHTML = `
                     <img src="pose3.png" alt="Позпак">
