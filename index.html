@@ -374,15 +374,15 @@
             border: 2px solid rgba(255, 235, 200, 0.45);
         }
 
-        /* Верхняя фраза теперь оформлена как пожелание (единый шрифт Montserrat Alternates Italic) */
+        /* Фраза с ником: тот же Montserrat Alternates, но без наклона и чуть пожирнее */
         .modal-day {
             font-family: 'Montserrat Alternates', sans-serif;
-            font-weight: 500;
-            font-style: italic;
+            font-weight: 700;
+            font-style: normal;
             font-size: clamp(0.82rem, 1.25vw, 0.96rem);
             line-height: 1.45;
-            color: #f5e9dc;
-            margin-bottom: 20px;
+            color: #fff3e0;
+            margin-bottom: 10px;
             max-width: 100%;
             text-shadow: 0 1px 5px rgba(0, 0, 0, 0.75);
             word-wrap: break-word;
@@ -546,7 +546,7 @@
                 <img src="char2.jpg" alt="Иэн Хангсен">
             </div>
 
-            <div class="modal-day" id="modal-day">А вот и первый подарочек от lenwyrm</div>
+            <div class="modal-day" id="modal-day">А вот и первый подарочек от lenwyrm!</div>
 
             <p class="modal-text" id="modal-text">
                 Желаю, чтобы твоя игра никогда не уходила в вечную загрузку и радовала новыми историями!
@@ -578,10 +578,10 @@
 
         const giftTypes = ["Персонажи", "Шаблон", "Персонажи", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
 
-        /* В phrase вставляйте ник автора, он выведется в едином стиле с пожеланием */
+        /* В phrase вставляйте ник автора с восклицательным знаком */
         const dayData = {
             1: {
-                phrase: "А вот и первый подарочек от lenwyrm",
+                phrase: "А вот и первый подарочек от lenwyrm!",
                 title: "Персонажи",
                 wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!",
                 images: ["char1.jpg", "char2.jpg"],
