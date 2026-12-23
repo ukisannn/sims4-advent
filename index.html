@@ -149,6 +149,7 @@
             justify-items: center;
         }
 
+        /* Кнопка-шар: двигается вместе с числом и картинкой внутри */
         .card {
             width: clamp(210px, 19.5vw, 265px);
             aspect-ratio: 1 / 1;
@@ -160,14 +161,23 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.35s ease, filter 0.35s ease;
+            transition: filter 0.35s ease;
             filter: drop-shadow(0 8px 14px rgba(90, 60, 50, 0.22));
+            transform-origin: 50% 68%;
+            animation: smoothShake 2.8s ease-in-out infinite;
         }
 
         .card:hover {
-            transform: translateY(-5px) scale(1.05);
-            filter: drop-shadow(0 14px 22px rgba(120, 80, 65, 0.38));
+            filter: drop-shadow(0 14px 22px rgba(120, 80, 65, 0.4));
             z-index: 3;
+        }
+
+        @keyframes smoothShake {
+            0%   { transform: rotate(-1.8deg) translateY(0px); }
+            25%  { transform: rotate(1.6deg) translateY(-1.5px); }
+            50%  { transform: rotate(-1.5deg) translateY(1px); }
+            75%  { transform: rotate(1.8deg) translateY(-1px); }
+            100% { transform: rotate(-1.8deg) translateY(0px); }
         }
 
         .snowglobe {
@@ -179,7 +189,7 @@
             justify-content: center;
         }
 
-        /* Непрерывное плавное покачивание (без остановок и рывков) */
+        /* Убираем анимацию с отдельной картинки, чтобы не было двойного движения */
         .snowglobe-bg {
             position: absolute;
             inset: 0;
@@ -188,16 +198,6 @@
             object-fit: contain;
             pointer-events: none;
             z-index: 1;
-            transform-origin: 50% 68%;
-            animation: smoothShake 2.6s ease-in-out infinite;
-        }
-
-        @keyframes smoothShake {
-            0%   { transform: rotate(-1.8deg) translateY(0px); }
-            25%  { transform: rotate(1.6deg) translateY(-1.5px); }
-            50%  { transform: rotate(-1.5deg) translateY(1px); }
-            75%  { transform: rotate(1.8deg) translateY(-1px); }
-            100% { transform: rotate(-1.8deg) translateY(0px); }
         }
 
         /* Снежинки строго внутри стеклянного купола */
@@ -243,6 +243,7 @@
             100% { transform: translateY(190px) translateX(6px) rotate(200deg); opacity: 0; }
         }
 
+        /* Число на шаре теперь тоже двигается вместе с карточкой */
         .card-number-img {
             position: absolute;
             top: 37%;
