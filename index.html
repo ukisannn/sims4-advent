@@ -34,6 +34,12 @@
             position: relative;
             overflow-x: hidden;
             background-color: #ffffff;
+            /* ФОН САЙТА: ваш файл background.png */
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
         }
 
         #snow-canvas {
@@ -127,7 +133,7 @@
             text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);
         }
 
-        /* Горизонтальный отступ 0px */
+        /* Шары близко друг к другу: уменьшена ширина карточки и убран горизонтальный зазор */
         .calendar-grid {
             flex: 0 0 auto;
             display: grid;
@@ -135,7 +141,7 @@
             grid-template-rows: repeat(2, max-content);
             gap: 4px 0px;
             width: 100%;
-            max-width: 1300px;
+            max-width: 1200px;
             margin: 10px auto 0;
             padding: 0 10px;
             position: relative;
@@ -146,7 +152,7 @@
         }
 
         .card {
-            width: clamp(240px, 23.5vw, 315px);
+            width: clamp(210px, 19.5vw, 265px);
             aspect-ratio: 1 / 1;
             background: transparent;
             border: none;
@@ -395,11 +401,11 @@
                 grid-template-columns: repeat(2, max-content);
                 grid-template-rows: repeat(4, max-content);
                 gap: 4px 0px;
-                max-width: 520px;
+                max-width: 480px;
                 margin-top: 6px;
             }
             .card {
-                width: clamp(170px, 42vw, 230px);
+                width: clamp(160px, 40vw, 215px);
             }
             .character-gallery img {
                 max-height: 200px;
