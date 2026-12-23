@@ -34,11 +34,23 @@
             position: relative;
             overflow-x: hidden;
             background-color: #ffffff;
+            /* ФОН ДЛЯ ПК: файл background.png */
             background-image: url('background.png');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
+        }
+
+        /* ФОН ДЛЯ МОБИЛЬНЫХ: файл background-mobile.png */
+        @media (max-width: 768px) {
+            body {
+                background-image: url('background-mobile.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+            }
         }
 
         #snow-canvas {
