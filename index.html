@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Sims 4 — Новогодняя коллаборация</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Great+Vibes&family=Montserrat+Alternates:ital,wght@0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -616,7 +615,7 @@
                     <span>Вернуться к календарю</span>
                 </button>
 
-                <a class="carved-btn author-btn" id="author-link" href="https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30" target="_blank" rel="noopener noreferrer">
+                <a class="carved-btn author-btn" id="author-link" href="https://boosty.to/lenwyrm/posts/5ceee72c-ad31-435b-a947-c55d7e20c692" target="_blank" rel="noopener noreferrer">
                     <span>Перейти на страничку автора</span>
                 </a>
             </div>
@@ -633,11 +632,7 @@
         const characterGallery = document.getElementById('character-gallery');
         const authorLink = document.getElementById('author-link');
 
-        const defaultAuthorUrl = "https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30";
-        const secondAuthorUrl = "https://boosty.to/majckijj/posts/8a959fa4-7a73-434b-be82-11da264a497a";
-        const thirdAuthorUrl = "https://boosty.to/nanabaker/posts/dc8c6642-c34d-4481-a59d-93021e0399e2";
-
-        const giftTypes = ["Персонажи", "Шаблон", "Позпак", "Пресет", "Шаблон", "Персонажи", "Постройка", "Пресет"];
+        const giftTypes = ["Персонажи", "Шаблон", "Позпак", "Позпак", "Персонажи", "Лот", "Пресет", "Аксессуар и декор"];
 
         const dayData = {
             1: {
@@ -645,51 +640,56 @@
                 title: "Персонажи",
                 wish: "Желаю, чтобы твоя игра никогда не уходила в вечную загрузку, а симы радовали новыми историями!",
                 images: ["char1.jpg", "char2.jpg"],
-                authorUrl: defaultAuthorUrl
+                authorUrl: "https://boosty.to/lenwyrm/posts/5ceee72c-ad31-435b-a947-c55d7e20c692"
             },
             2: {
                 phrase: "Ого, ты открыл уже второй подарок от maneko!",
                 title: "Шаблон",
                 wish: "Желаю, чтобы ни один мод больше не поломал твою игру, а все обновления проходили гладко!",
                 images: ["template.png"],
-                authorUrl: secondAuthorUrl
+                authorUrl: "https://boosty.to/majckijj/posts/8a959fa4-7a73-434b-be82-11da264a497a"
             },
             3: {
                 phrase: "Ух ты, третий сюрприз от nanasimsie уже у тебя!",
                 title: "Позпак",
                 wish: "Пусть в твоей игре всегда будет идеальный баланс, а лаги обходят стороной!",
                 images: ["pose3.png"],
-                authorUrl: thirdAuthorUrl
+                authorUrl: "https://boosty.to/nanabaker/posts/dc8c6642-c34d-4481-a59d-93021e0399e2"
             },
             4: {
-                phrase: "Четвёртый подарочек — просто сказка!",
-                title: giftTypes[3],
+                phrase: "Четвёртый подарочек от Anika — просто сказка!",
+                title: "Позпак",
                 wish: "Желаю, чтобы твои симы никогда не застревали в дверях и не грустили по пустякам!",
-                authorUrl: defaultAuthorUrl
+                images: ["knopka4.jpg"],
+                authorUrl: "https://boosty.to/anikann/posts/32f8377a-5c57-4851-99eb-e43997a970c5"
             },
             5: {
-                phrase: "Пятый сюрприз распаковывает праздник!",
-                title: giftTypes[4],
+                phrase: "Пятый сюрприз от Roselia распаковывает праздник!",
+                title: "Персонажи",
                 wish: "Пусть каждый твой билд получается шедевром, а вдохновение не покидает тебя!",
-                authorUrl: defaultAuthorUrl
+                images: ["knopka5.png"],
+                authorUrl: "https://boosty.to/sekretmy/posts/ee17f52f-7b13-4a8a-93e5-814e0e96690c?share=post_link"
             },
             6: {
-                phrase: "Шестой подарочек — ты просто молодец!",
-                title: giftTypes[5],
+                phrase: "Шестой подарочек от ukisannn — ты просто молодец!",
+                title: "Лот",
                 wish: "Желаю, чтобы игра не вылетала в самый ответственный момент, а сохранения всегда были в порядке!",
-                authorUrl: defaultAuthorUrl
+                images: ["knopka6.png"],
+                authorUrl: "https://boosty.to/dashenka1904/posts/0da6d27e-2570-4b41-a5a2-356ca234310d"
             },
             7: {
-                phrase: "Седьмой сюрприз уже ждёт своего часа!",
-                title: giftTypes[6],
+                phrase: "Седьмой сюрприз от lenwyrm уже ждёт своего часа!",
+                title: "Пресет",
                 wish: "Пусть твои постройки собирают миллионы скачиваний, а участок всегда остаётся уютным!",
-                authorUrl: defaultAuthorUrl
+                images: ["knopka7.jpg"],
+                authorUrl: "https://boosty.to/lenwyrm/posts/44e6e9dc-16ab-4765-81ac-4f900bf0063f"
             },
             8: {
-                phrase: "Восьмой подарочек — волшебство в твоих руках!",
-                title: giftTypes[7],
+                phrase: "Восьмой подарочек от Anika — волшебство в твоих руках!",
+                title: "Аксессуар и декор",
                 wish: "Желаю, чтобы все аддоны и каталоги работали без ошибок и приносили только радость!",
-                authorUrl: defaultAuthorUrl
+                images: ["knopka8.jpg"],
+                authorUrl: "https://boosty.to/anikann/posts/69cefe94-1569-4074-833e-cf5626e6ad0a"
             }
         };
 
@@ -851,12 +851,12 @@
                 modalDay.textContent = info.phrase;
                 modalTitle.textContent = info.title;
                 modalText.textContent = info.wish;
-                authorLink.href = info.authorUrl || defaultAuthorUrl;
+                authorLink.href = info.authorUrl;
             } else {
                 modalDay.textContent = `Сюрприз №${day}!`;
                 modalTitle.textContent = giftTypes[(day - 1) % giftTypes.length];
                 modalText.textContent = "Желаю, чтобы твоя игра работала идеально и радовала каждый день!";
-                authorLink.href = defaultAuthorUrl;
+                authorLink.href = "https://boosty.to/dashenka1904/posts/769c7507-3ce4-4eac-83fa-69ee8bd39f30";
             }
 
             if (day === 1) {
@@ -866,17 +866,11 @@
                     <img src="char1.jpg" alt="Франциска Флорес">
                     <img src="char2.jpg" alt="Иэн Хангсен">
                 `;
-            } else if (day === 2) {
+            } else if (info && info.images && info.images.length > 0) {
                 characterGallery.style.display = "inline-flex";
                 characterGallery.classList.add('single');
                 characterGallery.innerHTML = `
-                    <img src="template.png" alt="Шаблон">
-                `;
-            } else if (day === 3) {
-                characterGallery.style.display = "inline-flex";
-                characterGallery.classList.add('single');
-                characterGallery.innerHTML = `
-                    <img src="pose3.png" alt="Позпак">
+                    <img src="${info.images[0]}" alt="${info.title}">
                 `;
             } else {
                 characterGallery.style.display = "none";
